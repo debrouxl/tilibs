@@ -99,9 +99,9 @@
 /* --- */
 
 #ifdef __WIN32__	// found in src/error.h of libusb-win32
-#ifndef ETIMEDOUT
-# define ETIMEDOUT	116
-#endif
+// libusb-win32 always returns 116, but the compiler's errno.h may define another value.
+#undef ETIMEDOUT
+#define ETIMEDOUT	116
 
 # define usb_busses	usb_get_busses()
 
