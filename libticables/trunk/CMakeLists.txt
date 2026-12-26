@@ -40,7 +40,10 @@ set(PUBLIC_HEADERS
 
 if(WIN32)
     list(APPEND HEADER_FILES "src/win64/rwp.h" "src/win32/dha.h")
-    list(APPEND SRC_FILES "src/win64/rwp.c" "src/win32/dha.c")
+    # Under MinGW, win32/detect.cc includes these two files itself.
+    if(NOT MINGW)
+        list(APPEND SRC_FILES "src/win64/rwp.c" "src/win32/dha.c")
+    endif()
 endif()
 
 if(NOT WIN32)
