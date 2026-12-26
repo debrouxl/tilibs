@@ -90,7 +90,7 @@
 
 #include "../ticables.h"
 #include "../internal.h"
-#ifdef _MSC_VER
+#ifdef __WIN32__
 # include "../win32/usb.h"
 #else
 # include <usb.h>
